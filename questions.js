@@ -77,7 +77,7 @@ const QUESTIONS = {
       id: 'e5',
       scene: '🌅 ฟ้าสาง',
       // key scene: plays as a visual-novel scene over its own art (index.html showKeyScene) · kanji = placeholder
-      keyScene: { art: 'assets/ui/event5_porch/BG.PNG', kanji: '暁', fx: 'dawn', boil: true },
+      keyScene: { art: 'assets/ui/event5_porch/BG.jpg', kanji: '暁', fx: 'dawn', boil: true },
       lead: ['คุณเอื้อมมือไปเลื่อนบานประตู… ข้างในว่างเปล่า มีเพียงฝุ่นกับแสงไฟสั่นไหว เสียงนั้นเงียบไปตั้งแต่เมื่อไรก็ไม่รู้'],
       // \n = one VN box each (keyLines) — one idea per box
       text: 'พายุผ่านไปแล้ว แขกภูตทยอยออกเดินทางตั้งแต่ฟ้ายังไม่สาง\nคุณออกมานั่งพักที่ระเบียง\nแขกตนหนึ่งที่ยังไม่ไป เดินมานั่งลงข้างคุณ หมอกยามเช้าห่มใบหน้าเขาไว้จนมองไม่ชัด\nแต่มีสิ่งเดียวที่คุณจำได้แม่น คือเขาทำอย่างหนึ่งที่ทำให้คุณอยากให้เขาอยู่ต่อ… — เขาทำอะไร?',
@@ -228,7 +228,7 @@ const QUESTIONS = {
       // key scene: the festival night plays as a visual novel · art = the festival sketch for now (shared with
       // e10 until e9 gets its own) · kanji = placeholder · lines = the scene's VN entries before the question
       keyScene: {
-        art: 'assets/ui/event10_mist/BG.PNG', kanji: '満月', fx: 'lantern', boil: true,
+        art: 'assets/ui/event10_mist/BG.jpg', kanji: '満月', fx: 'lantern', boil: true,
         lines: [
           'เทศกาลโคมได้จัดตามกำหนด พอตกค่ำ พระจันทร์ลอยเต็มดวงเหนือหมู่บ้าน เขายื่นมือมาหาคุณ',
           { say: '"ทั้งปีเจ้าเปิดประตูต้อนรับคนอื่นมาตลอด"', auto: true },
@@ -258,7 +258,7 @@ const QUESTIONS = {
       id: 'e10',
       scene: '🌫️ โคมดวงสุดท้าย',
       // key scene over the owner's festival sketch (temporary art, lines boil) · kanji = placeholder
-      keyScene: { art: 'assets/ui/event10_mist/BG.PNG', kanji: '最後の灯', fx: 'fade', boil: true },
+      keyScene: { art: 'assets/ui/event10_mist/BG.jpg', kanji: '最後の灯', fx: 'fade', boil: true },
       lead: ['แสงโคมนับร้อย กลิ่นขนมย่าง เสียงหัวเราะรอบตัว คืนนั้นผ่านไปเร็วกว่าที่คิด'],
       text: 'ดึกแล้ว เสียงกลองเทศกาลแผ่วลงทีละจังหวะ โคมริมทางดับลงทีละดวง ราวดาวที่ร่วงหายไปจากฟ้า หมอกขาวไหลเข้ามาตามถนน เงียบงันเหมือนสายน้ำ\n' +
             'มือของเขาที่คุณกุมไว้เย็นเฉียบ และบางลง… บางจนแสงจันทร์ลอดผ่านได้\n' +

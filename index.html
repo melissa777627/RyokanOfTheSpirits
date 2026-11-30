@@ -91,38 +91,38 @@
         <span class="ss-text">桜</span>
       </div>
       <span class="scene-kanji-title">鏡の間</span>
-      <span class="scene-subtitle">The Mirror Room</span>
+      <span class="scene-subtitle" data-th="mirror-room"></span>
     </div>
 
     <div class="gender-bottom-panel">
 
       <div class="story-box">
-        <p>Before you could step inside, an ancient bronze mirror stopped you cold.<br>
-        Its surface showed no reflection — only a question, etched in silence:<br>
-        <em>"Who walks through this door?"</em></p>
+        <p><span data-th="mirror-1"></span><br>
+        <span data-th="mirror-2"></span><br>
+        <em data-th="mirror-ask"></em></p>
       </div>
 
-      <p class="choice-prompt">— Choose who you are —</p>
+      <p class="choice-prompt" data-th="mirror-choose"></p>
 
       <div class="gender-grid">
 
         <button class="gender-card gender-img-btn" onclick="selectGender('male', this)">
-          <img src="assets/ui/event0_mirror/Button_Male.PNG" alt="Male" draggable="false">
+          <img src="assets/ui/event0_mirror/Button_Male.PNG" alt="ชาย" draggable="false">
         </button>
 
         <button class="gender-card gender-img-btn" onclick="selectGender('nonbinary', this)">
-          <img src="assets/ui/event0_mirror/Button_Non-Binary.PNG" alt="Non-binary" draggable="false">
+          <img src="assets/ui/event0_mirror/Button_Non-Binary.PNG" alt="นอนไบนารี" draggable="false">
         </button>
 
         <button class="gender-card gender-img-btn" onclick="selectGender('female', this)">
-          <img src="assets/ui/event0_mirror/Button_Female.PNG" alt="Female" draggable="false">
+          <img src="assets/ui/event0_mirror/Button_Female.PNG" alt="หญิง" draggable="false">
         </button>
 
       </div>
 
       <div class="gender-next-wrap">
         <button id="btn-gender-next" class="btn-gender-next" onclick="confirmGender()" disabled>
-          Next &nbsp;→
+          <span data-th="next"></span>&nbsp;→
         </button>
       </div>
 
@@ -152,7 +152,7 @@
       </div>
 
       <div class="quiz-story" id="quiz-story"></div>
-      <p class="quiz-skip-hint" id="quiz-skip-hint">— tap to show all —</p>
+      <p class="quiz-skip-hint" id="quiz-skip-hint" data-th="show-all"></p>
 
       <p class="quiz-doors-hint hidden" id="quiz-doors-hint"><!-- DOORS_HINT via thaiBreakable --></p>
 
@@ -199,8 +199,8 @@
       <div class="key-box" id="key-box" aria-live="polite">
         <span class="key-name">???</span>
         <div class="key-quick">
-          <button type="button" onclick="openKeyLog(event)"><svg class="key-quick-ico" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8l0 4l2 2"/><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/></svg>LOG</button>
-          <button type="button" id="key-hide-btn" onclick="hideKeyBox(event)">HIDE</button>
+          <button type="button" onclick="openKeyLog(event)"><svg class="key-quick-ico" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8l0 4l2 2"/><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/></svg><span data-th="log"></span></button>
+          <button type="button" id="key-hide-btn" onclick="hideKeyBox(event)" data-th="hide"></button>
         </div>
         <div class="key-text" id="key-text"></div>
         <span class="key-next-mark" id="key-next-mark" aria-hidden="true"></span>
@@ -211,9 +211,9 @@
     <div class="key-foot" id="key-foot"></div>
 
     <div class="key-log" id="key-log" onclick="event.stopPropagation()" hidden>
-      <p class="key-log-head">LOG</p>
+      <p class="key-log-head" data-th="log"></p>
       <div id="key-log-lines"></div>
-      <button type="button" class="key-log-close" onclick="closeKeyLog()">CLOSE</button>
+      <button type="button" class="key-log-close" onclick="closeKeyLog()" data-th="close"></button>
     </div>
 
     <div class="key-card" id="key-card">
@@ -239,7 +239,7 @@
           <span class="ss-flower">🌸</span>
           <span class="ss-text">桜</span>
         </div>
-        <p class="scene-intro-title">Time to prepare<br>some bento.</p>
+        <p class="scene-intro-title"><span data-th="bento-intro-1"></span><br><span data-th="bento-intro-2"></span></p>
       </div>
       <p class="scene-intro-tap">— tap to continue —</p>
     </div>
@@ -264,7 +264,7 @@
       <!-- Red divider -->
       <div class="bento-red-divider" aria-hidden="true"></div>
 
-      <p class="bento-instruction">— Place your offering —</p>
+      <p class="bento-instruction" data-th="bento-place"></p>
 
       <!-- Draggable food shelf — two rows, swipe sideways to scroll, drag up to place.
            The swipe hand shows once arranging starts and leaves at the first touch (showBentoShelfHint) -->
@@ -293,9 +293,9 @@
 
       <!-- Undo + Continue -->
       <div class="bento-next-wrap bento-next-wrap--split">
-        <button id="btn-bento-undo" class="tool-btn" onclick="bentoShelf.undo()" disabled>↶ Undo</button>
+        <button id="btn-bento-undo" class="tool-btn" onclick="bentoShelf.undo()" disabled>↶ <span data-th="undo"></span></button>
         <button id="btn-bento-next" class="btn-gender-next" onclick="onBentoContinue()" disabled>
-          Continue &nbsp;→
+          <span data-th="next"></span>&nbsp;→
         </button>
       </div>
 
@@ -304,7 +304,7 @@
     <!-- Question bottom sheet — the quiz page's own pieces: washi story card · ○→✓ list · Next fuda 次 -->
     <div id="bento-q-modal" class="bento-q-modal">
       <div class="bento-q-modal-handle" aria-hidden="true"></div>
-      <p class="bento-q-eyebrow">— The spirit asks —</p>
+      <p class="bento-q-eyebrow" data-th="bento-asks"></p>
       <div class="quiz-story bento-story">
         <p class="quiz-prompt" id="bento-question-text"></p>
       </div>
@@ -328,7 +328,7 @@
           <span class="ss-flower">☔</span>
           <span class="ss-text">雨</span>
         </div>
-        <p class="scene-intro-title">The rain keeps coming…<br>Let's make a<br>teru teru bōzu.</p>
+        <p class="scene-intro-title"><span data-th="doll-intro-1"></span><br><span data-th="doll-intro-2"></span><br><span data-th="doll-intro-3"></span></p>
       </div>
       <p class="scene-intro-tap">— tap to continue —</p>
     </div>
@@ -339,8 +339,8 @@
     <!-- Two steps: face (zoomed on the head, draw) → dress (whole doll, accessories) — #view-doll.doll-dress -->
     <header class="doll-head">
       <span class="bento-scene-kana">てるてる坊主</span>
-      <p class="doll-step doll-face-only">Draw its face</p>
-      <p class="doll-step doll-dress-only">Dress it up</p>
+      <p class="doll-step doll-face-only" data-th="doll-face"></p>
+      <p class="doll-step doll-dress-only" data-th="doll-dress"></p>
       <span class="event-badge">Event 7</span>
     </header>
 
@@ -359,9 +359,9 @@
       </div>
       <!-- Floating tools over the picked accessory (placeDollAccTools) — ↻ rotate mode · ✕ take off · ✓ done -->
       <div class="doll-acc-tools" id="doll-acc-tools" hidden>
-        <button class="doll-acc-btn doll-acc-btn--rotate" onclick="setDollAccRotating(true)" aria-label="Rotate">↻</button>
-        <button class="doll-acc-btn doll-acc-btn--remove" onclick="removeDollAcc()" aria-label="Take off">✕</button>
-        <button class="doll-acc-btn doll-acc-btn--done" onclick="deselectDollAcc()" aria-label="Done">✓</button>
+        <button class="doll-acc-btn doll-acc-btn--rotate" onclick="setDollAccRotating(true)" aria-label="หมุน">↻</button>
+        <button class="doll-acc-btn doll-acc-btn--remove" onclick="removeDollAcc()" aria-label="ถอดออก">✕</button>
+        <button class="doll-acc-btn doll-acc-btn--done" onclick="deselectDollAcc()" aria-label="เสร็จ">✓</button>
       </div>
     </div>
     </div>
@@ -373,8 +373,8 @@
       <div class="doll-swatches" id="doll-swatches"><!-- Rendered by initDollCanvas() --></div>
       <div class="doll-tool-row">
         <div class="doll-sizes" id="doll-sizes"><!-- Rendered by initDollCanvas() --></div>
-        <button class="tool-btn" onclick="undoDollStroke()">↶ Undo</button>
-        <button class="tool-btn" onclick="clearDoll()">Clear</button>
+        <button class="tool-btn" onclick="undoDollStroke()">↶ <span data-th="undo"></span></button>
+        <button class="tool-btn" onclick="clearDoll()" data-th="clear"></button>
       </div>
     </div>
 
@@ -387,13 +387,13 @@
 
     <div class="doll-foot doll-face-only">
       <button id="btn-doll-next" class="cta doll-cta" onclick="showDollDress()" disabled>
-        <span class="cta-kanji">次</span><span class="cta-label">Next</span><span class="cta-arrow">→</span>
+        <span class="cta-kanji">次</span><span class="cta-label" data-th="next"></span><span class="cta-arrow">→</span>
       </button>
     </div>
     <div class="doll-foot doll-dress-only">
-      <button id="btn-doll-undo" class="tool-btn" onclick="dollShelf.undo()" disabled>↶ Undo</button>
+      <button id="btn-doll-undo" class="tool-btn" onclick="dollShelf.undo()" disabled>↶ <span data-th="undo"></span></button>
       <button class="cta doll-cta" onclick="finishDoll()">
-        <span class="cta-kanji">完</span><span class="cta-label">Done</span><span class="cta-arrow">→</span>
+        <span class="cta-kanji">完</span><span class="cta-label" data-th="done"></span><span class="cta-arrow">→</span>
       </button>
     </div>
 
@@ -404,9 +404,9 @@
     <!-- Color wheel panel -->
     <div id="doll-wheel-panel" class="doll-wheel-panel">
       <canvas id="doll-wheel" class="doll-wheel" width="240" height="240"></canvas>
-      <input id="doll-lightness" class="doll-lightness" type="range" min="10" max="90" value="50" aria-label="Lightness">
+      <input id="doll-lightness" class="doll-lightness" type="range" min="10" max="90" value="50" aria-label="ความสว่าง">
       <div class="doll-wheel-preview" id="doll-wheel-preview"></div>
-      <button class="btn-gender-next" onclick="closeDollWheel()">OK</button>
+      <button class="btn-gender-next" onclick="closeDollWheel()" data-th="ok"></button>
     </div>
 
   </div><!-- /view-doll -->
@@ -487,7 +487,7 @@
   <!-- E2 crowd intro — storm-soaked guests burst in (playCrowdIntro builds the scene into #crowd-scene each run) -->
   <div id="crowd-intro" class="crowd-intro">
     <div class="crowd-shake" id="crowd-scene"></div>
-    <button class="crowd-skip" onclick="skipCrowdIntro()">SKIP <span class="crowd-skip-arrows" aria-hidden="true">▸▸</span></button>
+    <button class="crowd-skip" onclick="skipCrowdIntro()"><span data-th="skip"></span> <span class="crowd-skip-arrows" aria-hidden="true">▸▸</span></button>
   </div>
 
   <!-- Black fade curtain — used for cinematic view transitions -->
@@ -546,6 +546,37 @@ function thaiBreakable(text, perGrapheme) {
   }
   return frag;
 }
+
+// ── FIXED UI TEXT — the static pages' Thai ([data-th] in the HTML above), filled once at start ──
+// Kept in English on purpose (owner, 2026-11-30): "— tap to continue —", the loading caption, the
+// Event / Intermission badges, EVENT nn / CHAPTER nn tags and the landing page
+const UI_TEXT = {
+  'mirror-room':   'ห้องกระจก',
+  'mirror-1':      'ก่อนจะทันก้าวเข้าไป กระจกสำริดเก่าแก่บานหนึ่งก็ทำให้คุณชะงัก',
+  'mirror-2':      'ผิวกระจกไม่สะท้อนเงาใดเลย มีเพียงคำถามที่สลักไว้อย่างเงียบงัน',
+  'mirror-ask':    '"ใครกำลังจะก้าวผ่านประตูนี้"',
+  'mirror-choose': '— คุณคือใคร —',
+  'next':          'ไปต่อ',
+  'done':          'เสร็จแล้ว',
+  'undo':          'ย้อน',
+  'clear':         'ล้าง',
+  'ok':            'ตกลง',
+  'show-all':      '— แตะเพื่อดูทั้งหมด —',
+  'log':           'ย้อนอ่าน',
+  'hide':          'ซ่อน',
+  'close':         'ปิด',
+  'skip':          'ข้าม',
+  'bento-intro-1': 'ได้เวลา',
+  'bento-intro-2': 'จัดเบนโตะแล้ว',
+  'bento-place':   '— วางอาหารลงในกล่อง —',
+  'bento-asks':    '— เขาถามคุณว่า —',
+  'doll-intro-1':  'ฝนยังไม่ยอมหยุด…',
+  'doll-intro-2':  'มาทำตุ๊กตาไล่ฝน',
+  'doll-intro-3':  'กันเถอะ',
+  'doll-face':     'วาดหน้าตุ๊กตา',
+  'doll-dress':    'แต่งตัวให้ตุ๊กตา'
+};
+fillThai(document.body, UI_TEXT);   // the result page fills its own [data-th] when it renders (still empty here)
 
 // ── VIEW MANAGER ─────────────────────────────────────────────
 function showView(id) {
@@ -829,8 +860,9 @@ function currentQuestion() {
 
 // Next pressed → the sakura seal stamps onto the chosen answer's ○ → a beat to see it → record + move on
 function sealAnswer() {
-  if (!_pendingChoice) return;
-  stampSeal(document.getElementById('btn-quiz-next'), document.getElementById('quiz-choices'));
+  const btn = document.getElementById('btn-quiz-next');
+  if (!_pendingChoice || btn.classList.contains('sent')) return;   // one press per answer (Enter / a fast double tap)
+  stampSeal(btn, document.getElementById('quiz-choices'));
   _sealTimer = setTimeout(confirmAnswer, motionOn() ? SEAL_BEAT_MS : 250);
 }
 
@@ -887,7 +919,6 @@ function confirmAnswer() {
 // the uncle welcomes them → view-goldfish → next · walk on → next (E10). Cosmetic: state.goldfish only
 function inviteGoldfish(next) {
   const g = QUESTIONS.goldfish;
-  preloadGoldfishStall();
   continueKeyScene(g.invite, pick => {
     if (pick !== 0) { state.goldfish = null; next(); return; }
     showKeyStall(() => continueKeyScene(g.welcome, () => {
@@ -918,12 +949,24 @@ function renderThread(el, step) {
   }
 }
 
+// Big pictures start loading one question early (this one + the next), so a key scene or the goldfish stall
+// never waits on the network when its moment comes
+function preloadAhead() {
+  const list = state.stage === 2 ? QUESTIONS.yokai : QUESTIONS.house;
+  [list[state.currentQ], list[state.currentQ + 1]].forEach(q => {
+    if (!q) return;
+    if (q.keyScene) artReady(q.keyScene.art);
+    if (q.minigame === 'goldfish') preloadGoldfish();
+  });
+}
+
 function loadQuestion() {
   const q = currentQuestion();
+  preloadAhead();
   endKeyScene();   // a key scene borrowed the choice list + Next fuda — they go home before any quiz card
   // key scenes (E5, E10): the lead (the bridge from the last event) stays a narration page like every other
   // event, then the scene and choices play as a visual novel over their own art
-  if (q.keyScene) { showNarration(q.lead, () => showKeyScene(q)); return; }
+  if (q.keyScene) { showNarration(q.lead, () => artReady(q.keyScene.art).then(() => showKeyScene(q))); return; }
   // The doll question's scene plays as narration (both sets), so its quiz card shows only the prompt
   const pages = q.doll ? [...q.lead, q.text] : q.lead;
   showNarration(pages, () => {
@@ -1527,12 +1570,16 @@ function showKeyScene(q) {
   // VN box = the scene's own entries (keyScene.lines, one page of entries — E9's festival) then its paragraphs (q.text — E5, E10)
   Object.assign(_key, { q, set, prompt, lines: keyLines([...(q.keyScene.lines ? [q.keyScene.lines] : []), ...paras]), at: 0, phase: 'card', onEnd: null, growFx: true });
 
-  showView('key');
-  setKeyArt(q.keyScene);
+  setKeyArt(q.keyScene);   // decoded already (loadQuestion waits on artReady) — it paints with the first frame
   document.getElementById('key-sprite').classList.remove('on');   // the goldfish uncle only stands in his own stall
+  // the last scene's light ended at full strength: snap it off (no 1.6s fade-out glowing over the new art)
   const fx = document.getElementById('key-fx');
+  fx.style.transition = 'none';
   fx.className = 'key-fx key-fx--' + q.keyScene.fx;
   fx.style.opacity = 0;
+  void fx.offsetWidth;
+  fx.style.transition = '';
+  showView('key');
   renderThread(document.getElementById('key-thread'), journeyStep());
   document.getElementById('key-hide-btn').hidden = false;
 
@@ -1557,24 +1604,41 @@ function continueKeyScene(pages, onEnd) {
   showKeyLine();
 }
 
+// Big scene pictures load + decode once, ahead of time (artReady at the lead narration), and a key scene opens
+// only when its picture is ready — never on the dark view with only the mist/light layers showing.
+// src → Promise<boolean> (false = the file did not load; setKeyArt shows the todo slot)
+const _artReady = new Map();
+function artReady(src) {
+  if (!_artReady.has(src)) {
+    // ready = loaded (onload/onerror decide) + decoded where the browser can: decode() alone can reject on
+    // a file that did load (Safari, very large pictures), so it only adds the head start, never fails the art
+    _artReady.set(src, new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => img.decode().catch(() => {}).then(() => resolve(true));
+      img.onerror = () => { console.warn('[Ryokan] art did not load:', src); resolve(false); };
+      img.src = src;
+    }));
+  }
+  return _artReady.get(src);
+}
+
 // Owner's art if the file loads · otherwise a striped slot that names the file to draw (no silent fallback)
 function setKeyArt(scene) {
   const art = document.getElementById('key-art');
   art.className = 'key-art' + (scene.boil ? ' key-art--boil' : '');
   art.style.backgroundImage = '';
   art.replaceChildren();
-  const probe = new Image();
-  probe.onload = () => { art.style.backgroundImage = `url('${scene.art}')`; };
-  probe.onerror = () => {
-    console.warn('[Ryokan] key scene art missing:', scene.art);
+  art.dataset.src = scene.art;
+  return artReady(scene.art).then(ok => {
+    if (art.dataset.src !== scene.art) return;   // another scene's art was asked for meanwhile
+    if (ok) { art.style.backgroundImage = `url('${scene.art}')`; return; }
     art.classList.add('key-art--todo');
     const label = document.createElement('div');
     const title = document.createElement('b');
     title.append(thaiBreakable(KEY_ART_TODO));
     label.append(title, document.createElement('br'), scene.art, document.createElement('br'), '750 × 1334 px');
     art.append(label);
-  };
-  probe.src = scene.art;
+  });
 }
 
 function startKeyLines() {
@@ -1697,11 +1761,16 @@ function showKeyOptions(options, onPick) {
 // Goldfish: a comic-panel swipe (music-video style) from the festival street to the stall seen from above —
 // the page zooms out so both panels show, slides sideways, zooms back in — then the uncle pops up and
 // onReady runs (his welcome). The box hides while the panels move. Reduced motion: a plain cut
-const GOLDFISH_STALL = { art: 'assets/ui/goldfish/bg.png', fx: 'stall' };
+const GOLDFISH_STALL = { art: 'assets/ui/goldfish/bg.jpg', fx: 'stall' };
 const KEY_SWIPE_MS = 1500;
 const KEY_SWIPE_GUTTER = 26;   // px of washi page between the two panels
-function preloadGoldfishStall() {
-  [GOLDFISH_STALL.art, GF_ART + 'uncle.png'].forEach(src => { new Image().src = src; });
+// the stall, the uncle and every tub sprite (fish, poi) — so the swipe never waits and the how-to card /
+// tub never show their pictures popping in one by one
+function preloadGoldfish() {
+  const fish = [...new Set(Object.values(GF_KINDS).map(k => k.art))].flatMap(a => [a + '_body.png', a + '_tail.png']);
+  const poi = ['frame', 'paper', 'crack1', 'crack2', 'torn'].map(n => 'poi_' + n + '.png');
+  artReady(GOLDFISH_STALL.art);
+  ['uncle.png', ...fish, ...poi].forEach(file => artReady(GF_ART + file));
 }
 function showKeyStall(onReady) {
   if (!_key.q) throw new Error('[Ryokan] showKeyStall: no key scene on screen');
@@ -1719,13 +1788,8 @@ function showKeyStall(onReady) {
   if (!motionOn()) { land(); return; }
 
   view.classList.add('key-swiping');
-  // the stall panel slides in only once its picture is there (preloaded at the invite, so usually at once)
-  const go = () => playKeySwipe(view, from, `url('${GOLDFISH_STALL.art}')`, land);
-  const stall = new Image();
-  stall.src = GOLDFISH_STALL.art;
-  if (stall.complete) { go(); return; }
-  stall.onload = go;
-  stall.onerror = () => { console.warn('[Ryokan] stall art did not load for the swipe:', GOLDFISH_STALL.art); go(); };
+  // the stall panel slides in only once its picture is there (preloaded from E8 on, so usually at once)
+  artReady(GOLDFISH_STALL.art).then(() => playKeySwipe(view, from, `url('${GOLDFISH_STALL.art}')`, land));
 }
 function playKeySwipe(view, fromImage, toImage, onDone) {
   const swipe = document.createElement('div');
@@ -2407,8 +2471,9 @@ function showBentoQuestion() {
 }
 
 function sealBentoAnswer() {
-  if (!_bentoPendingChoice) return;
-  stampSeal(document.getElementById('btn-bento-confirm'), document.getElementById('bento-choices'));
+  const btn = document.getElementById('btn-bento-confirm');
+  if (!_bentoPendingChoice || btn.classList.contains('sent')) return;   // one press per answer
+  stampSeal(btn, document.getElementById('bento-choices'));
   setTimeout(confirmBentoChoice, motionOn() ? SEAL_BEAT_MS : 250);
 }
 
@@ -2764,7 +2829,7 @@ function placeDollAccTools() {
   tools.style.top  = top + 'px';
 }
 
-const DOLL_COLOR_HINT = { none: 'Tap something on the doll to colour or turn it', single: 'This one comes in one colour' };
+const DOLL_COLOR_HINT = { none: 'แตะชิ้นบนตุ๊กตาเพื่อเปลี่ยนสีหรือหมุน', single: 'ชิ้นนี้มีสีเดียว' };
 
 // Colour chips of the picked item, or a hint line — the row keeps its height either way
 function showDollColors() {
@@ -2774,7 +2839,7 @@ function showDollColors() {
   if (colors.length < 2) {
     const hint = document.createElement('p');
     hint.className = 'doll-colors-hint';
-    hint.textContent = el ? DOLL_COLOR_HINT.single : DOLL_COLOR_HINT.none;
+    hint.append(thaiBreakable(el ? DOLL_COLOR_HINT.single : DOLL_COLOR_HINT.none));
     return row.replaceChildren(hint);
   }
   row.replaceChildren(...colors.map((colorId, i) => {
@@ -3045,7 +3110,7 @@ function initDollCanvas() {
   const wheelBtn = document.createElement('button');
   wheelBtn.className = 'doll-swatch doll-swatch-wheel';
   wheelBtn.id = 'doll-swatch-wheel';
-  wheelBtn.setAttribute('aria-label', 'Color wheel');
+  wheelBtn.setAttribute('aria-label', 'วงล้อสี');
   wheelBtn.addEventListener('click', openDollWheel);
   wrap.appendChild(wheelBtn);
 

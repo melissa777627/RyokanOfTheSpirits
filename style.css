@@ -390,7 +390,7 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
 
 /* Scene intro title wrapper — stamp anchor */
 .scene-intro-title-wrap {
-  padding: 20px 36px;
+  padding: 20px 36px 44px;   /* room under the last line for the 74px stamp (bottom: -22px) — Thai lines run wide */
   opacity: 0;
   animation: bentoIntroFadeIn 0.7s ease 0.1s forwards;
 }
@@ -692,10 +692,10 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
 }
 .scene-subtitle {
   font-family: var(--font-kanji);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   color: var(--on-surface);
   opacity: 0.4;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.06em;
 }
 
 /* Story box with ✦ corner ornaments */
@@ -725,13 +725,13 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   opacity: 0.78;
   text-align: center;
 }
-.story-box em { font-style: italic; color: var(--primary); opacity: 1; }
+.story-box em { font-style: normal; color: var(--primary); opacity: 1; }
 
 /* Choice prompt */
 .choice-prompt {
   font-family: var(--font-kanji);
-  font-size: 0.68rem;
-  letter-spacing: 0.24em;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
   color: var(--on-surface);
   opacity: 0.38;
   text-align: center;
@@ -929,7 +929,7 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.8rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
   color: var(--on-surface);
   padding: 10px 22px;
   border-radius: 3rem;
@@ -955,7 +955,7 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
 
 /* Cloud BG — every question event E1–E10 · column: thread · body (page scrolls) · Next fuda stuck to the foot */
 #view-quiz {
-  background: url('assets/ui/quiz/cloud_bg.png') center center / cover no-repeat, var(--bg);
+  background: url('assets/ui/quiz/cloud_bg.jpg') center center / cover no-repeat, var(--bg);
 }
 #view-quiz.active { display: flex; flex-direction: column; }
 .quiz-body { flex: 1; padding: 14px 20px 8px; }
@@ -1052,7 +1052,7 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   text-align: center;
   font-family: var(--font-kanji);
   font-size: var(--fs-small);
-  letter-spacing: 0.24em;
+  letter-spacing: 0.06em;
   color: color-mix(in srgb, var(--on-surface) 55%, transparent);
   opacity: 0;
   transition: opacity 0.4s;
@@ -1719,8 +1719,8 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   gap: 4px;
   padding: 3px 8px;
   font-family: var(--font-kanji);
-  font-size: 11px;
-  letter-spacing: 0.22em;
+  font-size: 12px;
+  letter-spacing: 0.04em;   /* Thai labels — wide tracking splits the vowel marks */
   color: color-mix(in srgb, var(--on-surface) 50%, transparent);
 }
 .key-quick button[hidden] { display: none; }   /* HIDE leaves once the choices are up */
@@ -1778,8 +1778,8 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   margin-bottom: 20px;
   text-align: center;
   font-family: var(--font-kanji);
-  font-size: 12px;
-  letter-spacing: 0.3em;
+  font-size: 13px;
+  letter-spacing: 0.06em;
   color: color-mix(in srgb, var(--on-surface) 50%, transparent);
 }
 #key-log-lines p + p { margin-top: 14px; }
@@ -1792,7 +1792,7 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   padding: 6px 18px;
   font-family: var(--font-kanji);
   font-size: 12px;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.04em;
   color: color-mix(in srgb, var(--on-surface) 55%, transparent);
 }
 
@@ -2207,8 +2207,8 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
 /* Instruction text */
 .bento-instruction {
   font-family: var(--font-kanji);
-  font-size: 0.6rem;
-  letter-spacing: 0.26em;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
   color: var(--on-surface);
   opacity: 0.32;
   text-align: center;
@@ -2316,7 +2316,7 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   max-height: 86dvh;
   overflow-y: auto;
   padding: 0 20px;
-  background: url('assets/ui/quiz/cloud_bg.png') center top / cover no-repeat, var(--bg);
+  background: url('assets/ui/quiz/cloud_bg.jpg') center top / cover no-repeat, var(--bg);
   border-radius: 24px 24px 0 0;
   box-shadow: 0 -8px 32px rgba(26,18,10,0.12);
   transform: translateY(110%);
@@ -2337,7 +2337,7 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
 .bento-q-eyebrow {
   font-family: var(--font-kanji);
   font-size: var(--fs-small);
-  letter-spacing: 0.24em;
+  letter-spacing: 0.06em;
   color: color-mix(in srgb, var(--on-surface) 55%, transparent);
   text-align: center;
   margin-bottom: 10px;
@@ -2478,7 +2478,7 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
 /* Page — one cloud backdrop for the whole result; the house tint sits behind the hero only */
 .result-wrap {
   padding-bottom: 40px;
-  background: url('assets/ui/quiz/cloud_bg.png') center top / 100% auto repeat-y;
+  background: url('assets/ui/quiz/cloud_bg.jpg') center top / 100% auto repeat-y;
 }
 
 /* Hero — name, kanji · title, tags, then the yokai with its talk bubble */
@@ -4100,7 +4100,7 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   z-index: 930;   /* under chapter (940) / narration (950): E2's lead narration fades out over it */
   display: none;
   overflow: hidden;
-  background: url('assets/ui/quiz/cloud_bg.png') center / cover no-repeat, var(--bg);
+  background: url('assets/ui/quiz/cloud_bg.jpg') center / cover no-repeat, var(--bg);
   color: var(--on-surface);
   transition: opacity 0.5s ease;
 }
@@ -4332,8 +4332,8 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   background: color-mix(in srgb, var(--on-surface) 55%, transparent);
   color: var(--bg);
   font-family: var(--font-kanji);
-  font-size: 11px;
-  letter-spacing: 0.24em;
+  font-size: 12px;
+  letter-spacing: 0.04em;
   opacity: 0;
 }
 .crowd-skip-arrows { letter-spacing: -0.1em; }
@@ -4383,7 +4383,7 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
 #view-goldfish.active { display: flex; align-items: center; justify-content: center; height: 100dvh; }
 .gf-stage {
   position: relative; width: min(100%, calc(100dvh * 9 / 16)); aspect-ratio: 9 / 16; overflow: hidden; container-type: size;
-  background: url('assets/ui/goldfish/bg.png') center / cover no-repeat, var(--bg);
+  background: url('assets/ui/goldfish/bg.jpg') center / cover no-repeat, var(--bg);
   color: var(--on-surface); font-family: var(--font-body); font-size: 4cqw;
   /* no scroll / zoom / select / long-press callout while scooping */
   touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;

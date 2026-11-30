@@ -353,7 +353,7 @@ function calcYokai() {
 ```
 ตอบ E5 → calcHouse() → loadStage2() → CHAPTER 02
   → narration: lead ของ yokai[0] (บทเชื่อมฟ้าสาง) → yokai[0].text เป็นหน้าแยกอีกหน้า ("เช้าวันแรกที่เขาพักต่อ…")
-  → showView('bento') → การ์ด "Time to prepare some bento."
+  → showView('bento') → การ์ด "ได้เวลา / จัดเบนโตะแล้ว"
   → pop-up คำถาม Bento ขึ้น "ก่อน" ลากอาหาร — แสดงเฉพาะ prompt (ชุด JP/TF ตามบ้าน)
   → เลือกช้อย → pickYokaiAnswer → currentQ = 1
   → ลากอาหารลงกล่อง (cosmetic) → Continue

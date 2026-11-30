@@ -79,7 +79,7 @@ const YOKAI_DATA = {
     // ถ้ามี object ต้องครบทุก key ไม่งั้น throw (validateYokaiData) · ดู Section 9
     why:     '...',           // การ์ด 縁 "ทำไมถึงต้องเป็นเขา?" — มี whyLead: why = ส่วนกางอ่านต่อ · ไม่มี whyLead: why อยู่หน้าการ์ดเลย
                               // null = ไม่มีการ์ดใบนี้ · ห้ามอ้างช้อยข้อเดียวเป็นข้อเท็จจริง (ไม่มีช้อยไหนที่ทุกคนในบ้านเลือกแน่)
-    whyLead: '...',           // หน้าการ์ด 縁 — ประโยคเล่าเต็มๆ ไม่ใช่วลีสั้น · ห้ามซ้ำกับ why (why คือการขยายความ) · ต้องมี why
+    whyLead: '... {name} ...', // {name} = ชื่อตัวตามเพศที่โชว์ (บังคับ) · หน้าการ์ด 縁 — ประโยคเล่าเต็มๆ ไม่ใช่วลีสั้น · ห้ามซ้ำกับ why (why คือการขยายความ) · ต้องมี why
     life: {                   // การ์ด 共 "ถ้าหากได้ใช้ชีวิตร่วมกัน…" · null = ไม่มีการ์ดใบนี้
       lead:  '...',           // หน้าการ์ด — ภาพชีวิตประจำวัน 1 ประโยค
       gain:  '...',           // แถว "คุณจะได้"
@@ -98,6 +98,7 @@ const YOKAI_DATA = {
     },
 
     male: {
+      given:       'Kochi',   // ชื่อตัว — หัวใหญ่หน้า result + รูปแชร์ · ชนิดภูต (name) ลงบรรทัดล่าง · บังคับทุกตัว ทั้งสองเพศ
       image:       'assets/yokai/tenjin_m.png',   // รองรับ .gif / .webm / .mp4 · ว่าง = โชว์ kanji แทน
       tagline:     'The God of Knowledge'
     },
@@ -413,7 +414,8 @@ function getResult() {
   const yokai  = YOKAI_DATA[state.winningYokai];
   const gender = state.resultGenderShown;   // 'male' | 'female'
   return {
-    name:     yokai.name,
+    name:     yokai.name,                 // ชนิดภูต (Oni) — บรรทัดล่าง
+    given:    yokai[gender].given,        // ชื่อตัว (Kai / Saki) — ชื่อหัวใหญ่
     kanji:    yokai.kanji,
     mbti:     yokai.mbti,
     house:    yokai.house,
@@ -422,7 +424,7 @@ function getResult() {
     match:    yokai.match,
     heart:    HOUSE_HEART[yokai.house],   // การ์ด 心 — ระดับบ้าน
     why:      yokai.why,
-    whyLead:  yokai.whyLead,
+    whyLead:  yokai.whyLead && yokai.whyLead.replace('{name}', yokai[gender].given),
     life:     yokai.life,
     lines:    yokai.lines,
     mist:     state.houseAnswers[4],      // บ้านของช้อย E5 → lines.mist[...]

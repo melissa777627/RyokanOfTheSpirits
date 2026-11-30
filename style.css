@@ -256,15 +256,38 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   margin-bottom: 14px;
   opacity: 0.9;
 }
-.hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.7rem, 6vw, 2.4rem);
-  line-height: 1.12;
-  color: var(--on-surface);
-  margin-bottom: 8px;
-  white-space: nowrap;
+/* Logo — cream halo (lantern light on washi) lifts the dark lettering off the art */
+.hero-logo {
+  position: relative;
+  z-index: 0;           /* own layer: the halo also veils the 妖怪 watermark behind */
+  width: min(94%, 400px);
+  margin: -6px auto 2px;
 }
-.hero-title .spirits { color: var(--primary); }
+.hero-logo::before {
+  content: "";
+  position: absolute;
+  inset: -16% -12%;
+  z-index: -1;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--bg) 92%, transparent) 50%,
+    color-mix(in srgb, var(--bg) 55%, transparent) 76%,
+    transparent 100%);
+  pointer-events: none;
+}
+.hero-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 2px var(--bg)) drop-shadow(0 6px 16px rgba(26,18,10,0.16));
+  animation: logo-rise 1.4s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes logo-rise {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-logo img { animation: none; }
+}
 .hero-kanji {
   font-family: var(--font-kanji);
   font-size: 0.9rem;
@@ -285,34 +308,6 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   margin-right: auto;
 }
 
-/* Lorebook grid */
-.lorebook-section { padding: 0 20px 56px; }
-.lorebook-label {
-  font-family: var(--font-kanji);
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
-  color: var(--on-surface);
-  opacity: 0.38;
-  text-align: center;
-  margin-bottom: 14px;
-}
-.lorebook-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-.lorebook-card {
-  background: var(--surface-lowest);
-  border-radius: 12px;
-  padding: 12px 6px 10px;
-  text-align: center;
-  box-shadow: var(--shadow-ambient);
-  transition: transform 0.15s ease;
-}
-.lorebook-card:hover { transform: translateY(-3px); }
-.lc-emoji { font-size: 1.4rem; display: block; margin-bottom: 5px; }
-.lc-name  { font-size: 0.58rem; font-weight: 700; color: var(--on-surface); opacity: 0.65; letter-spacing: 0.04em; display: block; }
-.lc-mbti  { font-size: 0.52rem; color: var(--secondary); opacity: 0.75; margin-top: 2px; }
 
 /* ════════════════════════════════════════
    6. VIEW: GENDER
@@ -2448,19 +2443,6 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
 }
 
 
-/* DEV (temporary): landing shortcut to a random result — remove with devRandomResult() */
-.dev-shortcut {
-  display: block;
-  margin: 14px auto 0;
-  padding: 8px 18px;
-  border-radius: 3rem;
-  background: none;
-  box-shadow: 0 0 0 1px var(--outline-variant);
-  color: var(--secondary);
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  cursor: pointer;
-}
 
 /* ════════════════════════════════════════
    10. VIEW: RESULT
@@ -2505,7 +2487,7 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
 .result-sub {
   font-family: var(--font-kanji);
   font-size: 0.82rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;   /* Thai title in the line — wide tracking splits the vowel marks */
   color: var(--ink-brown);
   margin: 0;
 }
@@ -3043,7 +3025,7 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
 .result-near-portrait {
   position: relative;
   grid-column: 1;
-  grid-row: 2 / span 3;
+  grid-row: 2 / span 4;
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 1rem;
@@ -3061,9 +3043,11 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
 }
 .result-near-art.result-art-kanji { inset: 0; width: auto; transform: none; font-size: 1.6rem; opacity: 1; filter: none; }
 .result-near-name,
+.result-near-kind,
 .result-near-why,
 .result-near-say { grid-column: 2; }
 .result-near-name { font-family: var(--font-display); font-size: 1.15rem; margin: 2px 0 0; }
+.result-near-kind { font-family: var(--font-kanji); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--ink-brown); margin: 0; }   /* what they are, under their own name */
 .result-near-why {
   margin: 2px 0 0;
   font-family: var(--font-body);
@@ -3214,104 +3198,8 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   margin: 30px 16px 0;
   padding-bottom: 16px;
 }
-/* share: cream envelope, flap with a rounded tip sealed by a sakura, a stamp with the yokai's kanji ·
-   it hops now and then · touched: the flap opens, the seal pops, a heart slips out */
-.result-share {
-  position: relative;
-  isolation: isolate;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: min(270px, 100%);
-  height: 62px;
-  padding: 0 34px 0 70px;
-  color: var(--on-surface);
-  font-size: 0.98rem;
-  font-weight: 700;
-  filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--on-surface) 14%, transparent));
-  animation: shareHop 6s ease-in-out 2s infinite;
-}
-.result-share:focus-visible { outline: 2px solid var(--secondary); outline-offset: 4px; border-radius: 0.9rem; }
-.result-share::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  border-radius: 0.9rem;
-  background:
-    radial-gradient(circle at 88% 85%, color-mix(in srgb, var(--bg) 50%, transparent) 0 2px, transparent 2.5px),   /* tiny dots, like printed paper */
-    radial-gradient(circle at 62% 18%, color-mix(in srgb, var(--bg) 50%, transparent) 0 1.5px, transparent 2px),
-    linear-gradient(color-mix(in srgb, var(--surface-lowest) 55%, var(--bg)), color-mix(in srgb, var(--surface-lowest) 88%, var(--accent-orange)));
-}
-.result-share > svg { width: 18px; height: 18px; flex: none; color: var(--primary); }
-.result-share-flap {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 0.9rem 0 0 0.9rem;
-  clip-path: polygon(0 0, 22% 42%, 23.5% 50%, 22% 58%, 0 100%);
-  background: linear-gradient(90deg, color-mix(in srgb, var(--surface-lowest) 80%, var(--accent-orange)), color-mix(in srgb, var(--surface-lowest) 66%, var(--accent-orange)));
-  transition: clip-path 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.result-share-seal {
-  position: absolute;
-  left: calc(23% - 19px);
-  top: 50%;
-  width: 38px;
-  height: 38px;
-  margin-top: -19px;
-  transform: rotate(-12deg);
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.result-share-seal svg { width: 100%; height: 100%; fill: var(--primary); filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--on-surface) 25%, transparent)); }
-.result-share-seal-core { fill: var(--surface-lowest); }
-/* postage stamp: perforated edge, the yokai's kanji written top to bottom (1–4 characters) */
-.result-share-stamp {
-  position: absolute;
-  top: 7px;
-  right: 9px;
-  min-height: 26px;
-  padding: 4px 4px;
-  writing-mode: vertical-rl;
-  background: radial-gradient(circle, transparent 1.6px, var(--bg) 1.9px) -2px -2px / 4px 4px;   /* perforation */
-  color: var(--primary);
-  font-family: var(--font-kanji);
-  font-size: 0.6rem;
-  line-height: 1;
-  transform: rotate(6deg);
-}
-.result-share-stamp::before {
-  content: '';
-  position: absolute;
-  inset: 3px;
-  z-index: -1;
-  background: var(--bg);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 40%, transparent);
-}
-.result-share-heart {
-  position: absolute;
-  left: 18%;
-  top: 50%;
-  z-index: -3;
-  color: var(--primary);
-  font-size: 0.9rem;
-  opacity: 0;
-}
-.result-share:is(:hover, :active) .result-share-flap { clip-path: polygon(0 0, 30% 42%, 31.5% 50%, 30% 58%, 0 100%); }
-.result-share:is(:hover, :active) .result-share-seal { transform: translateX(10px) rotate(20deg); }
-.result-share:is(:hover, :active) .result-share-heart { animation: shareHeart 0.9s ease-out; }
-@keyframes shareHeart {
-  0%   { opacity: 0; transform: translate(0, 0) scale(0.5); }
-  30%  { opacity: 1; }
-  100% { opacity: 0; transform: translate(-6px, -38px) scale(1.2) rotate(-15deg); }
-}
-@keyframes shareHop {
-  0%, 88%, 100% { transform: translateY(0) rotate(0); }
-  91% { transform: translateY(-6px) rotate(-2deg); }
-  94% { transform: translateY(0) rotate(1.5deg); }
-  97% { transform: translateY(-2px) rotate(0); }
-}
+/* share: the same fuda as every Next (and the 保 in the share sheet), stamped 送 */
+.result-share { margin-bottom: 10px; }
 /* play again: a small folded paper slip, a fold line down its middle · the first tap arms it (red) */
 .result-again {
   display: inline-flex;
@@ -3621,7 +3509,7 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
 @media (prefers-reduced-motion: reduce) {
   .result-art.poked, .result-say--idle, .result-say--waiting, .result-say--pop, .result-say-caret, .result-say-caret--inline,
   .result-gender-knob, .result-tab, .result-tabs.moved .result-tab, .result-fog-hand svg, .result-fog-arc,
-  .result-kuji-can, .result-share, .result-share-heart, .kuji-modal.open .kuji-stage, .kuji-modal.flipped .kuji-slip, .kuji-modal.flipped .kuji-shadow, .kuji-modal.pressed .kuji-seal { animation: none !important; }
+  .result-kuji-can, .kuji-modal.open .kuji-stage, .kuji-modal.flipped .kuji-slip, .kuji-modal.flipped .kuji-shadow, .kuji-modal.pressed .kuji-seal { animation: none !important; }
   .kuji-modal.flipped .kuji-slip { transform: rotateY(180deg); }
   .result-card-more, .result-card-toggle::after, .result-card-toggle svg, .result-tab, .result-tab-cord, .result-gender-knob { transition: none; }
   .result-doll { filter: drop-shadow(0 6px 8px rgba(26,18,10,0.12)); }

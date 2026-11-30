@@ -293,6 +293,7 @@ function validateYokaiData() {
   for (const [name, y] of Object.entries(YOKAI_DATA)) {
     const fail = msg => { throw new Error(`[Ryokan] YOKAI_DATA.${name}.${msg}`); };
     if (!isText(y.kanji)) fail('kanji must be text');
+    for (const g of ['male', 'female']) if (!y[g] || !isText(y[g].given)) fail(`${g}.given must be text (the spirit's own name)`);
     if (!y.match || !Array.isArray(y.match.good) || y.match.good.length !== 2 || !y.match.good.every(isText) || !isText(y.match.adjust)) {
       fail('match needs good: [2 labels] + adjust sentence');
     }
@@ -300,6 +301,7 @@ function validateYokaiData() {
     validateAlikeFns(name, y.mbti);
     if (y.why !== null && !isText(y.why)) fail('why must be text (or null)');
     if (y.whyLead !== null && (!isText(y.whyLead) || y.why === null)) fail('whyLead must be text and needs why (or null)');
+    if (y.whyLead !== null && !y.whyLead.includes('{name}')) fail("whyLead must say {name} where the spirit's own name goes");
     if (y.life !== null && !hasTexts(y.life, ['lead', 'gain', 'clash', 'more'])) fail('life needs lead/gain/clash/more (or null)');
     if (y.lines !== null) {
       const ok = hasTexts(y.lines, ['greet', 'poke1', 'chat1', 'chat2', 'poke2']) && hasTexts(y.lines.mist, Object.keys(HOUSE_POOLS));
@@ -336,7 +338,8 @@ function getResult() {
   const yokai  = YOKAI_DATA[state.winningYokai];
   const gender = state.resultGenderShown;
   return {
-    name:     yokai.name,
+    name:     yokai.name,                             // ชนิดภูต (Oni) — บรรทัดล่างใต้ชื่อตัว
+    given:    yokai[gender].given,                    // ชื่อตัวตามเพศที่โชว์ (Kai / Saki) — ชื่อหัวใหญ่
     kanji:    yokai.kanji,
     mbti:     yokai.mbti,
     house:    yokai.house,
@@ -345,7 +348,7 @@ function getResult() {
     match:    yokai.match,                            // ความเข้ากัน: good = 2 เรื่องที่เข้ากันดี · adjust = ประโยคเรื่องที่ต้องค่อยๆ ปรับ
     heart:    HOUSE_HEART[yokai.house],
     why:      yokai.why,                              // null = ยังไม่เขียน
-    whyLead:  yokai.whyLead,
+    whyLead:  yokai.whyLead && yokai.whyLead.replace('{name}', yokai[gender].given),
     life:     yokai.life,
     lines:    yokai.lines,
     mist:     state.houseAnswers[4],                  // บ้านของช้อย E5 → ประโยคพิเศษของบับเบิ้ล

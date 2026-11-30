@@ -33,13 +33,13 @@
       <p class="hero-eyebrow">✦ A Spirit Awaits ✦</p>
       <h1 class="hero-logo"><img src="assets/ui/logo/final/logo.webp" alt="Ryokan of The Spirits" width="1000" height="667" decoding="async" fetchpriority="high"></h1>
       <p class="hero-kanji">妖怪の宿</p>
+      <button class="btn-primary hero-cta" onclick="startJourney()">Begin Journey &nbsp;→</button>
       <div class="ornament-divider" aria-hidden="true">✦</div>
       <p class="hero-body">
         You are the last caretaker of a forgotten ryokan.<br>
         The spirits are watching.<br>
         One of them has been waiting for you.
       </p>
-      <button class="btn-primary" onclick="startJourney()">Begin Journey &nbsp;→</button>
     </section>
 
     <div class="texture-strip" aria-hidden="true"></div>
@@ -2466,8 +2466,10 @@ function sealBentoAnswer() {
 }
 
 // ── ITEM SHELF — sideways shelf you drag items from onto a drop zone (Bento food, Doll accessories) ──
-// One finger at a time. A press becomes a drag only after it moves (a sideways swipe scrolls the
-// shelf instead — touch-action: pan-x). Every way a drag can end goes through end().
+// One finger at a time. A press becomes a drag only after it moves. On a shelf that scrolls sideways, the
+// first move decides: close to level = a swipe (let go — the browser scrolls, touch-action: pan-x), anything
+// steeper = a drag, and from then on the shelf's touchmove is cancelled so iOS can't take the finger to
+// scroll halfway up to the drop zone. Every way a drag can end goes through end().
 // The mouse wheel scrolls the shelf sideways (PC has no swipe). Placed copies are kept in order for undo().
 // A placed copy can be dragged again: dropped inside the zone it moves there (on top of the rest),
 // dropped outside it is taken off. Moving is not an undo step.
@@ -2475,6 +2477,7 @@ function sealBentoAnswer() {
 // .shelf-placed, so the caller moves them · onPlace(el) after a new copy lands · onTap(shelfItem) = a press
 // that never became a drag.
 const SHELF_DRAG_START_PX = 6;
+const SHELF_SWIPE_SLOPE   = 0.6;   // |dy| / |dx| below this (≈ 30° of level) = scroll the shelf, not drag
 
 // cfg: { shelf, view, zone, layer, placedClass | make, onChange, onPlace?, onTap? } — ghost lives inside view, so it can never outlive it
 function initItemShelf(cfg) {
@@ -2568,10 +2571,18 @@ function initItemShelf(cfg) {
   function onMove(e) {
     if (e.pointerId !== drag.pointerId) return;
     if (!drag.ghost) {
-      if (Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) < SHELF_DRAG_START_PX) return;
+      const dx = e.clientX - drag.startX, dy = e.clientY - drag.startY;
+      if (Math.hypot(dx, dy) < SHELF_DRAG_START_PX) return;
+      if (isShelfSwipe(dx, dy)) return end();
       startGhost();
     }
     moveGhost(e.clientX, e.clientY);
+  }
+
+  // Only a press on the shelf itself, and only when the shelf has somewhere sideways to scroll (not the Doll grid)
+  function isShelfSwipe(dx, dy) {
+    if (drag.captor !== shelf || shelf.scrollWidth <= shelf.clientWidth) return false;
+    return Math.abs(dy) < Math.abs(dx) * SHELF_SWIPE_SLOPE;
   }
 
   function onUp(e) {
@@ -2596,6 +2607,8 @@ function initItemShelf(cfg) {
     captor.addEventListener('pointercancel', end);
     captor.addEventListener('lostpointercapture', end);
   });
+  // A drag owns the finger — iOS would otherwise start scrolling the shelf and cancel the pointer
+  shelf.addEventListener('touchmove', e => { if (drag.ghost) e.preventDefault(); }, { passive: false });
   shelf.addEventListener('wheel', e => {
     if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;   // trackpad sideways swipe already scrolls
     if (shelf.scrollWidth <= shelf.clientWidth) return;     // nothing sideways to scroll (Doll grid)

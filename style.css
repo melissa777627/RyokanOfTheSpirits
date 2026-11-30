@@ -186,9 +186,9 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   position: absolute;
   inset: 0;
   background: linear-gradient(to bottom,
-    transparent 40%,
-    color-mix(in srgb, var(--bg) 45%, transparent) 68%,
-    color-mix(in srgb, var(--bg) 82%, transparent) 86%,
+    transparent 45%,
+    color-mix(in srgb, var(--bg) 22%, transparent) 70%,
+    color-mix(in srgb, var(--bg) 55%, transparent) 88%,
     var(--bg) 100%);
   pointer-events: none;
 }
@@ -230,7 +230,7 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
 .hero-content {
   position: relative;
   z-index: 1;
-  margin-top: -140px;   /* overlap the faded bottom of the art */
+  margin-top: -230px;   /* the logo sits on the faded bottom of the art, so the cover shows behind it */
   padding: 4px 28px 40px;
   text-align: center;
 }
@@ -255,6 +255,7 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   letter-spacing: 0.28em;
   margin-bottom: 14px;
   opacity: 0.9;
+  text-shadow: 0 0 6px var(--bg), 0 0 12px var(--bg);   /* it sits on the art now — a washi glow keeps it legible */
 }
 /* Logo — cream halo (lantern light on washi) lifts the dark lettering off the art */
 .hero-logo {
@@ -269,8 +270,8 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   inset: -16% -12%;
   z-index: -1;
   background: radial-gradient(closest-side,
-    color-mix(in srgb, var(--bg) 92%, transparent) 50%,
-    color-mix(in srgb, var(--bg) 55%, transparent) 76%,
+    color-mix(in srgb, var(--bg) 58%, transparent) 45%,
+    color-mix(in srgb, var(--bg) 22%, transparent) 76%,
     transparent 100%);
   pointer-events: none;
 }
@@ -296,13 +297,14 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   letter-spacing: 0.3em;
   margin-bottom: 8px;
 }
+/* Begin Journey sits right under the title — the story line follows below the divider */
+.hero-cta { margin-top: 14px; }
 .hero-body {
   font-size: 0.88rem;
   line-height: 1.9;
   color: var(--on-surface);
   opacity: 0.7;
   font-style: italic;
-  margin-bottom: 32px;
   max-width: 300px;
   margin-left: auto;
   margin-right: auto;
@@ -1842,6 +1844,17 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
    8. VIEW: BENTO
 ════════════════════════════════════════ */
 
+/* Drag-and-drop views (Bento, Doll): a long press must stay a press — no iOS blue text selection,
+   no image callout or system drag, any of which also cancels the finger mid-drag */
+#view-bento,
+#view-doll {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+#view-bento img,
+#view-doll img { -webkit-user-drag: none; }
+
 /* No-scroll bento view */
 #view-bento.active {
   display: flex;
@@ -2218,9 +2231,6 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   gap: 4px;
   cursor: grab;
   touch-action: pan-x;   /* sideways = scroll the shelf, any other move = drag (index.html ITEM SHELF) */
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
   scroll-snap-align: start;
   transition: opacity 0.22s, transform 0.18s;
 }
@@ -3635,7 +3645,7 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   border-radius: 0.75rem;
   animation: dollAccLand 0.38s cubic-bezier(0.34,1.56,0.64,1) both;
 }
-.doll-acc img { display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.doll-acc img { display: block; width: 100%; height: 100%; pointer-events: none; }
 @keyframes dollAccLand {
   from { scale: 1.25; opacity: 0; }
   to   { scale: 1;    opacity: 1; }

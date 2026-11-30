@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-label="Ryokan of The Spirits">
+<title>Ryokan of The Spirits — C ด้ายแดงเนื้อคู่</title>
+<defs>
+  <filter id="glow" x="-10%" y="-25%" width="120%" height="150%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="b1"/>
+    <feFlood flood-color="#E0569E" flood-opacity=".75"/><feComposite in2="b1" operator="in" result="g1"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="b2"/>
+    <feFlood flood-color="#E0569E"/><feComposite in2="b2" operator="in" result="g2"/>
+    <feMerge><feMergeNode in="g1"/><feMergeNode in="g2"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <style>
+    .fill{fill:#FFEAF3} .flame{fill:#FFB8DA} .deep{fill:#E0569E}
+    .hair{fill:none;stroke:#FFEAF3;stroke-width:3;stroke-linecap:round}
+    .ink{fill:none;stroke:#3A1C38;stroke-linecap:round;stroke-linejoin:round}
+    .fray{fill:none;stroke:#E0569E;stroke-width:1.2;stroke-linecap:round}
+  </style>
+</defs>
+<g id="logo-c">
+
+  
+  
+  
+  
+  <g id="spirit-flames"><g transform="translate(497 272.6) rotate(16) scale(1.15)"><path class="flame" d="M0 10 C-11 10 -14 0 -10 -8 C-6 -16 -2 -22 1 -34 C3 -25 9 -18 11 -8 C13 2 9 10 0 10Z"/><circle cx="-1" cy="1" r="3.4" class="deep"/></g><g transform="translate(611.6 272.6) rotate(16) scale(1.15)"><path class="flame" d="M0 10 C-11 10 -14 0 -10 -8 C-6 -16 -2 -22 1 -34 C3 -25 9 -18 11 -8 C13 2 9 10 0 10Z"/><circle cx="-1" cy="1" r="3.4" class="deep"/></g></g>
+</g>
+</svg>

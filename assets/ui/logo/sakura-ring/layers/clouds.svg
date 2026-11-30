@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="365" height="256" viewBox="0 0 365 256">
+<defs>
+<radialGradient id="gPetal" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#F6AFC4"/><stop offset=".55" stop-color="#FDE3EB"/><stop offset="1" stop-color="#FFF6F8"/></radialGradient>
+<radialGradient id="gHeart"><stop offset="0" stop-color="#E8628C"/><stop offset="1" stop-color="#F6AFC4" stop-opacity="0"/></radialGradient>
+<linearGradient id="gBud" x1="0" y1="0" x2="0" y2="-1.25" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E8628C"/><stop offset="1" stop-color="#FDE3EB"/></linearGradient>
+<linearGradient id="gInk" x1="0" y1="78" x2="0" y2="205" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#5E1A36"/><stop offset=".14" stop-color="#8E2F4E"/><stop offset=".3" stop-color="#C9707F"/>
+  <stop offset=".47" stop-color="#E8A98F"/>
+  <stop offset=".49" stop-color="#5E1A36"/><stop offset=".62" stop-color="#8E2F4E"/><stop offset=".78" stop-color="#C9707F"/><stop offset="1" stop-color="#E8A98F"/></linearGradient>
+<linearGradient id="gInkSmall" x1="0" y1="128" x2="0" y2="142" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8E2F4E"/><stop offset="1" stop-color="#C9707F"/></linearGradient>
+<linearGradient id="gGold" x1="80" y1="0" x2="350" y2="256" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E9C39A"/><stop offset=".5" stop-color="#D19A66"/><stop offset="1" stop-color="#C48756"/></linearGradient>
+<linearGradient id="gCloud" x1="215" y1="0" x2="350" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FCF1E4"/><stop offset="1" stop-color="#E9C39A"/></linearGradient>
+<linearGradient id="gBranch" x1="0" y1="40" x2="0" y2="250" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A3E4C"/><stop offset="1" stop-color="#5A2233"/></linearGradient>
+<linearGradient id="gBow" x1="0" y1="134" x2="0" y2="176" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FBC3D1"/><stop offset="1" stop-color="#F39AB2"/></linearGradient>
+<linearGradient id="gTassel" x1="0" y1="200" x2="0" y2="238" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E86A86"/><stop offset="1" stop-color="#C8405F"/></linearGradient>
+</defs>
+<g id="clouds"><rect x="273" y="198" width="77" height="11" rx="5.5" fill="url(#gCloud)" stroke="#D19A66" stroke-width="1.1"/><rect x="216" y="211" width="113" height="12" rx="6" fill="url(#gCloud)" stroke="#D19A66" stroke-width="1.1"/><rect x="255" y="225" width="75" height="11" rx="5.5" fill="url(#gCloud)" stroke="#D19A66" stroke-width="1.1"/><path d="M290 210.5 H318 M262 223.5 H300" stroke="#F8E4CC" stroke-width="2.2" stroke-linecap="round"/></g>
+</svg>

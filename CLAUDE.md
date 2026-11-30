@@ -264,23 +264,23 @@ Result page มีปุ่มสลับ male ↔ female version ตลอด�
 .art-fade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent 40%,
-    color-mix(in srgb, var(--bg) 45%, transparent) 68%,
-    color-mix(in srgb, var(--bg) 82%, transparent) 86%, var(--bg) 100%);
+  background: linear-gradient(to bottom, transparent 45%,
+    color-mix(in srgb, var(--bg) 22%, transparent) 70%,
+    color-mix(in srgb, var(--bg) 55%, transparent) 88%, var(--bg) 100%);
   pointer-events: none;
 }
 ```
 - Nav ทับบนรูป (position absolute, z-index สูง)
 - รูปจริง: `assets/ui/hero/hero.jpg`
-- `.hero-content` ดึงขึ้นทับขอบล่างของรูป (`margin-top: -140px`) — ไล่สีนุ่มให้เห็นภาพหลัง eyebrow/title (เจ้าของขอ 2026-10-20)
+- `.hero-content` ดึงขึ้นทับขอบล่างของรูป (`margin-top: -230px`) — โลโก้นั่งบนภาพปกที่จางเบาๆ ให้เห็นภาพหลังโลโก้ (เจ้าของขอ 2026-12-01: เดิมขาวไปจนไม่เห็นภาพ)
 
 ### Hero Content (ต่อจาก fade)
 - Eyebrow: "✦ A Spirit Awaits ✦" (Noto Serif JP, gold, letter-spacing 4px)
 - Title: "Ryokan of The **Spirits**" (Kaisei Decol, คำว่า Spirits = สีแดง)
 - Kanji: "妖怪の宿"
+- ปุ่ม "Begin Journey" ใต้คันจิทันที (`.hero-cta`)
 - Gold ornamental divider (line + ✦ + line)
-- Body text: italic, line-height 1.85
-- Paper stamp button: "Begin Journey"
+- Body text: italic, line-height 1.85 — อยู่ล่างสุด (สลับกับปุ่ม 2026-12-01)
 
 ---
 
@@ -341,6 +341,8 @@ Result page มีปุ่มสลับ male ↔ female version ตลอด�
 - [x] UI: pop-up Bento ก่อนลากอาหาร, หน้าบรรยาย lead/outro (ดีไซน์ชั่วคราว), progress 11 ขั้น
 - [x] วาดหน้าตุ๊กตาไล่ฝน E7 (view-doll) — 2 ขั้น: วาดหน้า (ซูมหัว) → แต่งตัว (ของแต่ง 4 หมวด, undo)
 - [x] ของแต่งตุ๊กตาจริง 18 ชิ้น 41 สี (`assets/ui/doll/acc/`) · เลย์เอาต์แบบ picrew: ตุ๊กตาเต็มจอ + แผ่นวาชิล่าง (แท็บรูป 帽 頭 首 飾 → จุดสี → กริด 5 ช่อง ✓) + ยันต์ 次/完 · แตะใส่/แตะถอด/ลากย้าย/หมุน (ปุ่มจับบน-ล่าง)/เปลี่ยนสี · พื้นหลังหน้าต่างฝน (2026-11-17)
+- [x] ลากบน iPhone (2026-12-01): กดค้างขึ้นสีฟ้า (เลือกข้อความ) + ของหลุดมือ → ปิดการเลือก/เมนูกดค้างทั้ง `#view-bento` `#view-doll` · ชั้นวางเบนโตะตัดสินลาก/เลื่อนจากทิศแรก แล้วกัน iOS แย่งนิ้ว
+- [ ] ลองลากเบนโตะ/ตุ๊กตาบน iPhone อีกรอบหลังแก้ (2026-12-01)
 - [ ] ลองแต่งตัวตุ๊กตาบนมือถือจริง: ปุ่มจับหมุนชิ้นที่ชิดขอบบน (มงกุฎ) โดนกรอบตัด — ใช้ปุ่มล่างแทนได้
 - [x] ชั้นวาง Bento: แถบเลื่อน + ลูกกลิ้งเมาส์เลื่อนข้าง (PC) + ปุ่ม Undo
 - [x] อาหารเบนโตะเพิ่ม 12 อย่างจาก Drive (2026-11-30) → 26 อย่าง: まきずし サーモン はまち おおとろ たこやき かぼちゃ れんこん なす にんじん トマト レタス ガリ · ตัวละครเพิ่ม 8 รูป (♀ Hebi Kitsune Raijin Ryuu Tenjin · ♂ Ryuu Tenjin Yukionna) + ตุ๊กตา Ryuu Tenjin

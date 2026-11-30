@@ -253,7 +253,8 @@ Depth is achieved through **Tonal Layering**, not structural shadows.
 ### Item Shelf (`.item-shelf`) — ใช้ร่วม Bento (ของกิน) + Doll (ของแต่ง)
 - ชั้นวางแนวนอน flex, `overflow-x: auto`, scroll-snap · ชิ้น `.shelf-item` 84px (`.shelf-item-img` + `.shelf-item-label` ถ้ามี) · ชิ้นถัดไปโผล่ครึ่งชิ้นที่ขอบขวาเป็นใบ้ว่าเลื่อนได้
 - **แถบเลื่อนโชว์เสมอ** (PC ไม่มีการปัด): บาง 6px, ราง `--surface-low`, ตัวจับ `--primary` ขอบมน · ลูกกลิ้งเมาส์แนวตั้ง = เลื่อนชั้นไปด้านข้าง
-- `.shelf-item { touch-action: pan-x }` — ปัดซ้าย/ขวา = เลื่อนชั้น, ขยับทางอื่น ≥ 6px = เริ่มลาก (ไม่สร้างภาพตามนิ้วตอนแค่แตะ)
+- `.shelf-item { touch-action: pan-x }` — ขยับ ≥ 6px แล้วตัดสินครั้งเดียว: เกือบแนวนอน (ชันไม่ถึง `SHELF_SWIPE_SLOPE` 0.6 ≈ 30°) = ปล่อยให้เลื่อนชั้น · ชันกว่านั้น = ลาก แล้ว `touchmove` ของชั้นถูก `preventDefault()` จน iOS แย่งนิ้วไปเลื่อนชั้นกลางทางไม่ได้ (กริดตุ๊กตาไม่มีที่ให้เลื่อน → ลากเสมอ)
+- `#view-bento`, `#view-doll` ทั้งหน้า: `user-select: none` + `-webkit-touch-callout: none` + `img { -webkit-user-drag: none }` — กดค้างบน iPhone ต้องไม่ขึ้นแถบเลือกสีฟ้า/เมนูรูป (ซึ่งยกเลิกนิ้วที่ลากอยู่ด้วย) · ไม่ต้องใส่ซ้ำรายชิ้น
 - ระบบลาก (index.html "ITEM SHELF", `initItemShelf(cfg)`): ติดตั้งครั้งเดียวตอนโหลดต่อชั้นวาง · ลากได้ทีละนิ้ว · ภาพตามนิ้ว (`.shelf-drag-ghost`) อยู่ใน view ของชั้นนั้น ไม่ใช่ `body` · ทุกทางที่การลากจบผ่าน `end()` ที่เดียว
 - ชิ้นที่กำลังถูกลากแค่จาง (`.shelf-lifted` opacity 0.18) — **ห้ามใส่ `pointer-events: none`** จะทำให้หลุดการจับนิ้ว (ภาพค้างจอ)
 - ชิ้นที่วางแล้ว (`.shelf-placed`) ลากต่อได้: ปล่อยในกล่อง = ย้าย (ขึ้นบนสุด + เด้งลงใหม่) · ปล่อยนอกกล่อง = เอาออก · การย้ายไม่นับเป็นขั้น Undo · ชั้นที่ใส่ของ (`.bento-placed-items`, `.doll-placed-items`) ยังเป็น `pointer-events: none` เฉพาะตัวชิ้นที่รับนิ้ว
@@ -419,4 +420,6 @@ Depth is achieved through **Tonal Layering**, not structural shadows.
 - `<h1 class="hero-logo">` ใส่รูป `assets/ui/logo/final/logo.webp` (alt = "Ryokan of The Spirits" ให้โปรแกรมอ่านจอ/SEO) แทนชื่อเกมแบบตัวหนังสือ · กว้าง `min(94%, 400px)`
 - ตัวหนังสือโลโก้สีเข้ม แต่ท้ายรูปฮีโร่ก็มืด → `::before` เป็นวงแสงครีม (`--bg` ไล่จาง radial) ด้านหลัง ให้เหมือนแสงโคมบนกระดาษวาชิ ไม่ใช่กล่อง · `z-index: 0` บังลายน้ำ 妖怪 ด้านหลังด้วย
 - เงา: ขอบครีมบาง + `0 6px 16px` 16% (ambient) · เข้าหน้าแบบ `logo-rise` 1.4 วิ ค่อยๆ ลอยขึ้น (ปิดเมื่อ reduced-motion)
+- 2026-12-01: วงแสงจางลง (58% → 22% → 0) + `.art-fade` จางลง + `.hero-content` ทับภาพลึกขึ้น (`-230px`) ให้เห็นภาพปกหลังโลโก้ · eyebrow ได้ `text-shadow` แสงครีมเพราะตอนนี้นั่งบนภาพ
+- ลำดับ: eyebrow → โลโก้ → 妖怪の宿 → ปุ่ม Begin Journey (`.hero-cta`) → เส้นคั่น ✦ → คำบรรยาย
 - สารานุกรมภูต (lorebook) ใต้ปุ่มเอาออกไปก่อน

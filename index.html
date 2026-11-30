@@ -4615,7 +4615,7 @@ function wireResultShare(view, r) {
     link.href = URL.createObjectURL(file);
     link.download = file.name;
     link.click();
-    URL.revokeObjectURL(link.href);
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);   // Safari/Firefox read the blob after click returns
     showToast('บันทึกรูปแล้ว');
   });
   modal.querySelector('.share-link').addEventListener('click', () => {

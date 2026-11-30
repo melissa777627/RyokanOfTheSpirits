@@ -4295,6 +4295,10 @@ function wireOmikuji(view) {
 // Four type sizes: 9 (vertical columns) · 10 (labels, captions) · 12.5 (facts, the question) · 40 (the name) ──
 const SHOT = { pxW: 1080, pxH: 1920, w: 300, h: 300 * 1920 / 1080, margin: 20, top: 16, bottom: 14 };
 const SHOT_LONG_NAME = 8;   // names this long drop one size so they fit the line
+// the sun behind the spirit: one gradient disc per yokai (square, the disc fills it) + the crane-turtle layer,
+// a square with the disc centred and 1.4 radii to each edge (the crane's wings and the clouds reach past the disc)
+const shotSunSrc = yokai => `assets/ui/share/sun_${yokai.toLowerCase()}.jpg`;
+const SHOT_MOTIF = 'assets/ui/share/tsurukame.png', SHOT_MOTIF_REACH = 1.4;
 const SHARE_KEEPS = [
   { id: 'bento', label: 'เบนโตะที่ฉันทำให้เขา' },
   { id: 'doll',  label: 'ตุ๊กตาไล่ฝนของเรา' }
@@ -4342,6 +4346,8 @@ async function loadShot(r, artEl, shown) {
     date: reiwaDate(new Date()),
     facts: [[SHOT_TEXT.good, r.match.good.join(' และ')], [SHOT_TEXT.alike, ALIKE_LABEL[r.alike[0].key]]],
     art: await shotArt(artEl),
+    sun: await loadShotImage(shotSunSrc(state.winningYokai)),
+    motif: await loadShotImage(SHOT_MOTIF),
     bento: null, dolls: null
   };
   if (shown.has('bento')) shot.bento = {
@@ -4422,14 +4428,16 @@ function paintShot(canvas, shot) {
   const lowerH = 16 + 13 + 2 + 40 + 7 + 17 + 18 + factsH + keepsH + 14 + footH;
   const topH = H - SHOT.top - SHOT.bottom - lowerH;
 
-  // the red sun, the spirit standing in it
-  const midX = M + inner * 0.44, sunR = inner * 0.34;
-  ctx.globalAlpha = 0.92;
-  ctx.fillStyle = red;
+  // the spirit's own colour sun, crane and turtle (鶴亀) around it, the spirit standing in it
+  const midX = M + inner * 0.44, sunR = inner * 0.34, sunY = SHOT.top + topH * 0.54;
+  ctx.save();
   ctx.beginPath();
-  ctx.arc(midX, SHOT.top + topH * 0.54, sunR, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.globalAlpha = 1;
+  ctx.arc(midX, sunY, sunR, 0, Math.PI * 2);
+  ctx.clip();
+  ctx.drawImage(shot.sun, midX - sunR, sunY - sunR, sunR * 2, sunR * 2);
+  ctx.restore();
+  const motifR = sunR * SHOT_MOTIF_REACH;
+  ctx.drawImage(shot.motif, midX - motifR, sunY - motifR, motifR * 2, motifR * 2);
   if (shot.art) {
     // the art has empty margins: fitted to the space, then grown upward — feet stay on the floor
     // (never wider than the space left of the kanji column, never past the top edge of the page)
@@ -4439,9 +4447,9 @@ function paintShot(canvas, shot) {
     const aw = shot.art.w * size, ah = shot.art.h * size;
     ctx.drawImage(shot.art.el, midX - aw / 2, floor - ah, aw, ah);
   } else {
-    // no art yet: the kanji stands in the sun (and leaves the right-hand column)
+    // no art yet: the kanji stands in the sun in ink (the suns are mostly pale) and leaves the right-hand column
     font(700, Math.min(96, sunR * 1.7 / shot.kanji.length), 'kanji');
-    write(shot.kanji, midX, SHOT.top + topH * 0.54, paper, 'center');
+    write(shot.kanji, midX, sunY, ink, 'center');
   }
 
   // the two columns a stamp page is written in: the date of the visit, the name of the place

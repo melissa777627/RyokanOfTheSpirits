@@ -299,7 +299,7 @@ Result page มีปุ่มสลับ male ↔ female version ตลอด�
 | `.claude/agents/spirit-psychologist.md` | ✅ | Subagent: MBTI/psychometrics — เขียน/ตรวจ/จำลองคำถาม + เนื้อหาผลลัพธ์ (read-only, เสนอร่างเท่านั้น) |
 | `.claude/agents/ryokan-storyteller.md` | ✅ | Subagent: นักเขียนนิยายไทย — ขัดเกลาฉาก/ช้อย/บทพูดให้สละสลวย พีเรียดเบาๆ อ่านง่าย โดยไม่เปลี่ยนสิ่งที่คำถามวัด (read-only, เสนอร่างเท่านั้น) |
 | `.claude/agents/thai-line-editor.md` | ✅ | Subagent: บรรณาธิการภาษาไทย — เกลาบทพูด/ช้อยที่ร่างแล้วให้เป็นภาษาที่คนพูดจริง อ่านรอบเดียวเข้าใจ ไม่เหมือนแปลมา (ใช้หลัง storyteller · read-only) |
-| `assets/yokai/` | 🔄 | Yokai art — `{name}_{m|f}.png` × 32 · มีแล้ว 24 + Tanuki_f (mp4) · ยังขาด: ♂ Yumekui Kitsune Shinigami Ningyo Jorogumo Fuujin · ♀ Jorogumo |
+| `assets/yokai/` | ✅ | Yokai art — `{name}_{m|f}.png` × 32 ครบ (2026-12-01) |
 | `assets/ui/` | ⬜ | hero_art, seigaiha, ornament_divider |
 | `assets/audio/` | ⬜ | BGM + SFX |
 | `index.html` | ✅ Step 1–2 | Shell + CSS tokens + Landing page |
@@ -331,7 +331,7 @@ Result page มีปุ่มสลับ male ↔ female version ตลอด�
 - [x] รูปแชร์ (2026-11-17 จาก lab/ema-lab): หน้า 御朱印 1080×1920 วาดลง canvas เอง (ไม่ใช้ html2canvas) · ตราไทป์ในแถวคำบรรยาย · เลือกใส่ "เบนโตะที่ฉันทำให้เขา" / "ตุ๊กตาไล่ฝนของเรา" · แชร์ไฟล์ได้ = share sheet ไม่ได้ = ดาวน์โหลด PNG
 - [x] คำขอบนใบเซียมซี (2026-11-17): เขียนต่อท้ายคำทำนาย กดตรา 願 ค้าง 1.6 วิ · เก็บใน localStorage เครื่องผู้เล่น ไม่มี backend · เปิดอ่าน/ถอนได้จากกระบอกเซียมซี
 - [ ] ลองคำขอ + รูปแชร์บนมือถือจริง: คีย์บอร์ดบังช่องเขียนคำขอไหม · กดตราค้างด้วยนิ้ว · ปุ่มแชร์รูปเปิด share sheet / บันทึกลงเครื่องได้จริง
-- [ ] รูปแชร์ของ Tanuki ♀: อาร์ตเป็น mp4 พื้นขาว (ไม่มี alpha) ขึ้นเป็นกรอบขาวทับวงแดง — รออาร์ตจริงแบบโปร่ง
+- [x] รูปแชร์ของ Tanuki ♀: เปลี่ยนจาก mp4 พื้นขาวเป็น `tanuki_f.png` พื้นโปร่ง (2026-12-01)
 - [x] เขียน `questions.js` ใหม่ตาม DATA_SCHEMA §4 (ข้อความภาษาไทย 11 ข้อ + lead/afterArrange/outro)
 - [ ] แปลคำถามเป็น EN (ทีหลัง)
 - [x] โลโก้ตัวอักษร (2026-11-29): เจ้าของเลือกแบบ C ด้ายแดง แสงชมพู ทำแค่ไทโป แล้วจะแต่งต่อเองใน Photoshop · ไฟล์อยู่ `assets/ui/logo/` (svg + png + psd 7 เลเยอร์ + svg แยกชิ้น) · ตัวสร้างอยู่ `lab/logo-type-build.js`
@@ -349,7 +349,7 @@ Result page มีปุ่มสลับ male ↔ female version ตลอด�
 - [x] ชั้นวาง Bento สองแถว 14 อย่าง (+ハンバーグ しゃけ タコさんウインナー ショウロンポウ さくらもち) + มือชี้ปัด ↔ + ขอบขวาจาง · ของที่วางแล้วลากย้ายได้ / ลากออกนอกกล่อง = เอาออก (ตุ๊กตาด้วย) (2026-11-03)
 - [x] E4 ห้องต้องห้าม: ช้อยซ่อนหลังประตูบานเลื่อน (Split Reveal) · ภาพประตู CSS ชั่วคราว
 - [ ] รูปประตูบานเลื่อนจริง (E4)
-- [ ] รูปตุ๊กตาไล่ฝนประจำ Yokai (`assets/ui/doll/{name}_teru.png`) — มีแล้ว 13 · ยังขาด Jorogumo Raijin Fuujin
+- [x] รูปตุ๊กตาไล่ฝนประจำ Yokai (`assets/ui/doll/{name}_teru.png`) ครบ 16 + ตัวละครครบ 32 จาก Drive (2026-12-01): ใหม่ ♂ Yumekui Kitsune Shinigami Ningyo Jorogumo Fuujin · ♀ Jorogumo Tanuki · อัปเดต ♀ Fuujin ♂ Ryuu · เงาฉากแขกกรู `crowd/fuujin_f.png` export ใหม่
 - [x] BG เมฆ `assets/ui/quiz/cloud_bg.jpg` ทุกอีเวนต์คำถาม (E3 เลิกใช้ภาพโคมไฟ เหลือแค่ glass)
 - [x] รูปช้อย E2 (ประตู ชา ร่ม รองเท้า) `assets/ui/choice/choiceevent2/*_sm.png` แสดงแบบเดียวกับ E1 (2026-11-17)
 - [ ] การ์ดช้อยข้ออื่นยังไม่มีรูป

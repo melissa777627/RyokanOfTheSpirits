@@ -4754,7 +4754,7 @@ const YOKAI_DATA = {
       }
     },
     match: { good: ['คุยกันถูกคอ', 'ความน่าค้นหา'], adjust: 'บางทีเขาจมอยู่ในความคิด จนลืมถามว่าคุณเป็นยังไง' },
-    male:   { given:'Saku', image:'', tagline:'The Dream Devourer' },
+    male:   { given:'Saku', image:'assets/yokai/yumekui_m.png', tagline:'The Dream Devourer' },
     female: { given:'Sakuya', image:'assets/yokai/yumekui_f.png', tagline:'The Dream Devourer' }
   },
   Ryuu: {
@@ -4805,7 +4805,7 @@ const YOKAI_DATA = {
       }
     },
     match: { good: ['แซวกันไปมา', 'ความอยากรู้'], adjust: 'เขาเปลี่ยนใจไว อะไรก็ไม่ค่อยแน่นอน' },
-    male:   { given:'Chihiro', image:'', tagline:'The Nine-Tailed Fox' },
+    male:   { given:'Chihiro', image:'assets/yokai/kitsune_m.png', tagline:'The Nine-Tailed Fox' },
     female: { given:'Chihaya', image:'assets/yokai/kitsune_f.png', tagline:'The Nine-Tailed Fox' }
   },
 
@@ -4832,7 +4832,7 @@ const YOKAI_DATA = {
       }
     },
     match: { good: ['ความผูกพันลึกๆ', 'ความเข้าใจกัน'], adjust: 'เขาคิดลึกไปทุกเรื่อง บางทีก็หนักไปหน่อย' },
-    male:   { given:'Rei', image:'', tagline:'The Soul Guide' },
+    male:   { given:'Rei', image:'assets/yokai/shinigami_m.png', tagline:'The Soul Guide' },
     female: { given:'Reina', image:'assets/yokai/shinigami_f.png', tagline:'The Soul Guide' }
   },
   Yukionna: {
@@ -4910,7 +4910,7 @@ const YOKAI_DATA = {
     },
     match: { good: ['เสียงหัวเราะ', 'ทำอะไรตามใจ'], adjust: 'เขาเริ่มเรื่องใหม่บ่อย แต่ไม่ค่อยทำจนจบ' },
     male:   { given:'Yuuta', image:'assets/yokai/tanuki_m.png', tagline:'The Shapeshifting Tanuki' },
-    female: { given:'Yui', image:'assets/yokai/RYO_tanukiFall.mp4', tagline:'The Shapeshifting Tanuki' }
+    female: { given:'Yui', image:'assets/yokai/tanuki_f.png', tagline:'The Shapeshifting Tanuki' }
   },
 
   // ── Blue · Sentinels (SJ) ────────────────────────────────────
@@ -4963,11 +4963,11 @@ const YOKAI_DATA = {
       }
     },
     match: { good: ['ทุ่มเทให้กัน', 'ความอ่อนโยน'], adjust: 'เขาไม่ค่อยบอกว่าตัวเองต้องการอะไร ต้องคอยถาม' },
-    male:   { given:'Kaoru', image:'', tagline:'The Eternal Mermaid' },
+    male:   { given:'Kaoru', image:'assets/yokai/ningyo_m.png', tagline:'The Eternal Mermaid' },
     female: { given:'Kaori', image:'assets/yokai/ningyo_f.png', tagline:'The Eternal Mermaid' }
   },
   Jorogumo: {
-    house:'blue', mbti:'ESTJ', name:'Jorogumo', kanji:'女郎蜘蛛', title:'ปีศาจแมงมุม', dollImage:'',
+    house:'blue', mbti:'ESTJ', name:'Jorogumo', kanji:'女郎蜘蛛', title:'ปีศาจแมงมุม', dollImage:'assets/ui/doll/jorogumo_teru.png',
     almost: 'ข้าทอผ้าผืนใหม่ไว้ให้เจ้าแล้ว… รอเจ้ามาลองอยู่นะ',
     why: 'เขาจัดการทุกอย่างให้เข้าที่ ทั้งบ้าน ทั้งงาน ทั้งคนรอบตัว อะไรที่เขาดูแลจะอยู่ตรงนั้นเสมอ รวมถึงคุณด้วย อยู่กับเขาแล้ว คุณจะรู้สึกว่าไม่มีอะไรหายไปง่ายๆ อีกแล้ว',
     whyLead: 'คนที่กลัวว่าสิ่งสำคัญจะหลุดมือ จะอุ่นใจกับคนที่ผูกทุกอย่างไว้แน่นหนา และ {name} ไม่เคยปล่อยให้อะไรหลุด',
@@ -4988,8 +4988,8 @@ const YOKAI_DATA = {
       }
     },
     match: { good: ['ความเป็นผู้นำ', 'พึ่งพากันได้'], adjust: 'เขาชอบให้ทุกอย่างเป็นไปตามที่วางไว้ ยืดหยุ่นยากหน่อย' },
-    male:   { given:'Ren', image:'', tagline:'The Spider Enchantress' },
-    female: { given:'Renka', image:'', tagline:'The Spider Enchantress' }
+    male:   { given:'Ren', image:'assets/yokai/jorogumo_m.png', tagline:'The Spider Enchantress' },
+    female: { given:'Renka', image:'assets/yokai/jorogumo_f.png', tagline:'The Spider Enchantress' }
   },
   Inugami: {
     house:'blue', mbti:'ESFJ', name:'Inugami', kanji:'犬神', title:'เทพสุนัข', dollImage:'assets/ui/doll/inugami_teru.png',
@@ -5071,7 +5071,7 @@ const YOKAI_DATA = {
     female: { given:'Saika', image:'assets/yokai/hebi_f.png', tagline:'The White Serpent' }
   },
   Raijin: {
-    house:'yellow', mbti:'ESTP', name:'Raijin', kanji:'雷神', title:'เทพสายฟ้า', dollImage:'',
+    house:'yellow', mbti:'ESTP', name:'Raijin', kanji:'雷神', title:'เทพสายฟ้า', dollImage:'assets/ui/doll/raijin_teru.png',
     almost: 'ข้าไม่เคยแพ้ใคร… นี่ครั้งแรกเลยนะ',
     why: 'เขาลงมือก่อนคิดเสมอ พลาดก็หัวเราะแล้วลองใหม่ อยู่กับเขาแล้ว คุณจะเห็นว่าความผิดพลาดไม่ได้น่ากลัวขนาดนั้น และบางเรื่องก็สนุกที่สุดตอนที่ยังไม่เป๊ะ',
     whyLead: 'คุณคิดเยอะจนไม่กล้าเริ่ม {name} คือคนที่จูงมือคุณแล้วบอกว่า "ลองเลย เดี๋ยวค่อยว่ากัน"',
@@ -5096,7 +5096,7 @@ const YOKAI_DATA = {
     female: { given:'Satsuko', image:'assets/yokai/raijin_f.png', tagline:'The Goddess of Thunder' }
   },
   Fuujin: {
-    house:'yellow', mbti:'ESFP', name:'Fuujin', kanji:'風神', title:'เทพวายุ', dollImage:'',
+    house:'yellow', mbti:'ESFP', name:'Fuujin', kanji:'風神', title:'เทพวายุ', dollImage:'assets/ui/doll/fuujin_teru.png',
     almost: 'ลมที่พัดผมเจ้าเมื่อกี้ ข้าเอง! …แต่เจ้าไม่หันมาเลย',
     why: 'เขาชวนคุณออกไปวิ่ง โยนของเล่น นอนดูเมฆ จนลืมนับว่าอะไรยังไม่เป๊ะ บ่อยครั้งคุณสองคนดีใจก็แสดงออกเต็มที่ แล้วชวนคนรอบข้างมาสนุกด้วยกัน',
     whyLead: 'ใจที่พักไม่ลงจนกว่าทุกอย่างจะเรียบร้อย ต้องการลมสักวูบมาพัดให้ลืมไปบ้าง และ {name} คือลมวูบนั้น',
@@ -5118,7 +5118,7 @@ const YOKAI_DATA = {
       }
     },
     match: { good: ['ความสุขล้นๆ', 'ความเป็นอิสระ'], adjust: 'ให้ทำอะไรซ้ำทุกวัน เขาจะเบื่อเร็ว' },
-    male:   { given:'Hibiki', image:'', tagline:'The Wind God' },
+    male:   { given:'Hibiki', image:'assets/yokai/fuujin_m.png', tagline:'The Wind God' },
     female: { given:'Kyouko', image:'assets/yokai/fuujin_f.png', tagline:'The Wind Goddess' }
   }
 

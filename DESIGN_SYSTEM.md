@@ -417,7 +417,7 @@ Depth is achieved through **Tonal Layering**, not structural shadows.
 
 ## Landing · โลโก้ (2026-11-30)
 
-- `<h1 class="hero-logo">` ใส่รูป `assets/ui/logo/final/logo.webp` (alt = "Ryokan of The Spirits" ให้โปรแกรมอ่านจอ/SEO) แทนชื่อเกมแบบตัวหนังสือ · กว้าง `min(94%, 400px)`
+- `<h1 class="hero-logo">` ใส่รูป `assets/ui/logo/final/logo.webp` (alt = "Ryokan of The Spirits" ให้โปรแกรมอ่านจอ/SEO) แทนชื่อเกมแบบตัวหนังสือ · กว้าง `min(70%, 280px)` (เจ้าของ 2026-12-01: เดิม 94% ใหญ่จนบังตัวละคร — โลโก้เป็นชื่อเกม ภาพปกต้องเป็นพระเอก)
 - ตัวหนังสือโลโก้สีเข้ม แต่ท้ายรูปฮีโร่ก็มืด → `::before` เป็นวงแสงครีม (`--bg` ไล่จาง radial) ด้านหลัง ให้เหมือนแสงโคมบนกระดาษวาชิ ไม่ใช่กล่อง · `z-index: 0` บังลายน้ำ 妖怪 ด้านหลังด้วย
 - เงา: ขอบครีมบาง + `0 6px 16px` 16% (ambient) · เข้าหน้าแบบ `logo-rise` 1.4 วิ ค่อยๆ ลอยขึ้น (ปิดเมื่อ reduced-motion)
 - 2026-12-01: วงแสงจางลง (58% → 22% → 0) + `.art-fade` จางลง + `.hero-content` ทับภาพลึกขึ้น (`-230px`) ให้เห็นภาพปกหลังโลโก้ · eyebrow ได้ `text-shadow` แสงครีมเพราะตอนนี้นั่งบนภาพ
